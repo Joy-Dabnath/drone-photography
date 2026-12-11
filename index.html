@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nutmeg Aerial Media | Perspective Elevated</title>
+<meta name="description" content="FAA certified, licensed and insured aerial photography and 4K videography across Connecticut and New England." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+:root{/* Nutmeg brand: light bg #01306B #29ABE2 #282F3B · dark bg #004599 #29ABE2 #FFFFFF */--royal:#004599;--sky:#29ABE2;--blue:#004599;--blue-d:#01306B;--blue-l:#e7f5fc;--navy:#01306B;--ink:#020b19;--bar:#01306B;--dark:#282F3B;--body:#525b6a;--muted:#737b8a;--light:#f3f8fc;--line:#d9e7f2;--f-body:'Proxima Nova','Montserrat',sans-serif;--f-display:'Qaranta','Michroma','Montserrat',sans-serif;--sh-s:0 6px 20px rgba(1,48,107,.07);--sh-m:0 12px 32px rgba(1,48,107,.12);--sh-l:0 22px 48px rgba(1,48,107,.2);--r:16px;--t:all .3s cubic-bezier(.25,.8,.25,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--f-body);color:var(--dark);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--f-body);line-height:1.22}
+a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* topbar */
+.topbar{background:var(--bar);color:#e6f1fa;font-size:13px;padding:9px 0}
+.topbar-in,.top-badges,.top-right,.top-socials{display:flex;align-items:center;flex-wrap:wrap}
+.topbar-in{justify-content:space-between;gap:10px}.top-badges{gap:16px}.top-right{gap:18px}
+.top-badges span{display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.top-badges i{color:var(--sky)}.divider{width:1px;height:13px;background:rgba(255,255,255,.25)}
+.top-right a:hover{color:var(--sky)}
+.top-socials{gap:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2)}
+/* header */
+.header{position:sticky;top:0;z-index:1000;background:var(--ink);box-shadow:0 4px 24px rgba(0,0,0,.35);border-bottom:1px solid rgba(41,171,226,.18)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:82px}
+.logo img{height:62px;width:auto;object-fit:contain;mix-blend-mode:lighten}
+.menu{display:flex;align-items:center;list-style:none;gap:28px}
+.menu>li{position:relative}
+.nav-link{font-size:15px;font-weight:600;color:#e3ecf6;padding:8px 2px;display:inline-flex;align-items:center;gap:6px;position:relative;transition:var(--t)}
+.nav-link:hover,.nav-link.active{color:var(--sky)}
+.nav-link.active::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2.5px;background:var(--sky);border-radius:2px}
+.dropdown{position:absolute;top:100%;left:0;min-width:265px;background:#fff;color:var(--dark);border-radius:12px;box-shadow:var(--sh-l);border:1px solid var(--line);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:var(--t);list-style:none}
+.menu>li:hover .dropdown,.menu>li:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
+.dropdown a{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:14px;font-weight:500;transition:var(--t)}
+.dropdown i{color:var(--blue);width:16px;text-align:center}
+.dropdown a:hover{background:var(--blue-l);color:var(--navy);padding-left:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--sky);color:var(--navy);font:700 13.5px var(--f-body);letter-spacing:.4px;padding:13px 24px;border-radius:8px;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(41,171,226,.3);transition:var(--t);text-transform:uppercase}
+.btn:hover{background:#55c0ec;transform:translateY(-2px)}
+.mobile-toggle{display:none;background:none;border:none;font-size:24px;color:#fff;cursor:pointer}
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.hero-media{position:relative}
+.hero-img{display:block;width:100%;height:auto}
+.hero-shade{display:none}
+.hero-wrap{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+.contact-sec::before{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(2,11,25,.88),rgba(1,48,107,.58) 48%,rgba(1,48,107,.12));z-index:1}
+.hero-content{position:relative;z-index:2;max-width:46%;padding:24px 0;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:clamp(9px,1vw,13px);font-weight:600;letter-spacing:clamp(1.5px,.3vw,4px);text-transform:uppercase;color:#fff;margin-bottom:16px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:28px;height:2px;background:var(--sky)}
+.hero h1{font-family:var(--f-display);font-size:clamp(17px,3.1vw,46px);font-weight:400;letter-spacing:.5px;line-height:1.2;margin-bottom:20px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hero h1 span{color:var(--sky);display:block}
+.hero p{font-size:clamp(11px,1.25vw,17px);color:#e8f1fa;max-width:560px;margin-bottom:clamp(14px,2.4vw,34px)}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-glass{display:inline-flex;align-items:center;gap:10px;background:rgba(2,11,25,.78);backdrop-filter:blur(8px);color:#fff;border:1.5px solid rgba(255,255,255,.32);padding:12px 24px;border-radius:8px;font-size:13.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;transition:var(--t)}
+.btn-glass:hover{background:#fff;color:var(--navy);border-color:#fff}
+.scroll-ind{position:absolute;right:36px;bottom:28px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.mouse{width:26px;height:42px;border:2px solid rgba(255,255,255,.85);border-radius:15px;display:flex;justify-content:center;padding-top:7px;background:rgba(2,11,25,.35)}
+.wheel{width:4px;height:9px;background:#fff;border-radius:2px;animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+/* shared */
+.section{padding:82px 0}.alt{background:var(--light)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);margin-bottom:10px}
+.eyebrow::before,.eyebrow::after{content:'';width:34px;height:2px;background:var(--sky)}
+.eyebrow.left::before{display:none}
+.sec-title{font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--navy);margin-bottom:10px}
+.sec-sub{font-size:15.5px;color:var(--body)}
+.icon-circle{width:46px;height:46px;min-width:46px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--royal));color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 6px 14px rgba(0,69,153,.22)}
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr 1.15fr .78fr;gap:32px;align-items:center}
+.about-img{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-m);border:4px solid #fff}
+.about-img img{width:100%;height:350px;object-fit:cover;transition:transform .6s}.about-img:hover img{transform:scale(1.04)}
+.about-content h2{font-size:30px;font-weight:800;color:var(--navy);margin-bottom:16px}
+.about-content p{font-size:15px;color:var(--body);margin-bottom:22px;line-height:1.7}
+.about-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.check-list li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.check-list i{color:var(--blue);font-size:17px}
+.signature{font-family:'Great Vibes',cursive;font-size:42px;color:var(--royal);line-height:1;transform:rotate(-4deg);user-select:none}
+.pills{display:flex;flex-direction:column;gap:14px}
+.pill{background:var(--light);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:15px;box-shadow:var(--sh-s);transition:var(--t)}
+.pill:hover{background:#fff;border-color:var(--sky);transform:translateX(4px)}
+.pill .icon-circle{width:44px;height:44px;min-width:44px}
+.pill span{font-size:14.5px;font-weight:700;line-height:1.3}
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:24px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:46% 54%;align-items:center;gap:18px;box-shadow:var(--sh-s);transition:var(--t)}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--sh-m);border-color:#a6dbf2}
+.svc-thumb{border-radius:12px;overflow:hidden;height:175px}
+.svc-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.svc:hover img{transform:scale(1.06)}
+.svc-body{display:flex;align-items:flex-start;gap:14px;padding-right:12px}
+.svc-body .icon-circle{margin-top:2px}
+.svc h3{font-size:18px;color:var(--navy);margin-bottom:7px}
+.svc p{font-size:14px;color:var(--body);margin-bottom:11px;line-height:1.55}
+.link-btn{display:inline-flex;align-items:center;gap:6px;font:700 13.5px var(--f-body);color:var(--blue);transition:var(--t);cursor:pointer;background:none;border:none}
+.link-btn:hover{color:var(--sky);gap:10px}
+.promo{position:relative;border-radius:var(--r);overflow:hidden;background:url('https://i.ibb.co.com/FbS5Gxwh/Service-7-Promotional-Media.jpg') center/cover;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--sh-m);color:#fff}
+.promo::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,26,60,.9),rgba(1,48,107,.66) 55%,rgba(1,48,107,.35));z-index:1}
+.promo-left{position:relative;z-index:2;display:flex;align-items:center;gap:20px;max-width:720px}
+.promo-play{width:58px;height:58px;min-width:58px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 0 8px rgba(41,171,226,.3)}
+.promo h3{font-size:22px;font-weight:800;margin-bottom:6px}.promo p{font-size:14.5px;color:#e4f1fa}
+.promo .btn{position:relative;z-index:2}
+/* portfolio */
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter{padding:9px 20px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--dark);font:600 13.5px var(--f-body);cursor:pointer;transition:var(--t)}
+.filter:hover,.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj{position:relative;border-radius:14px;overflow:hidden;height:215px;box-shadow:var(--sh-s);cursor:pointer;background:var(--navy);border:3px solid #fff;padding:0;text-align:left}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .55s}.proj:hover img{transform:scale(1.08)}
+.proj-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,48,107,.05) 40%,rgba(2,11,25,.9));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;opacity:0;transition:var(--t)}
+.proj:hover .proj-ov,.proj:focus-visible .proj-ov{opacity:1}
+.proj-cat{align-self:flex-start;background:var(--sky);color:var(--navy);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:3px 10px;border-radius:20px;margin-bottom:6px}
+.proj-ov h4{font-size:16px}
+.port-cta{text-align:center;margin-top:34px}
+/* why + process */
+.why-band{position:relative;background:var(--ink) url('https://i.ibb.co.com/d4PfgNcg/About.jpg') center/cover no-repeat;padding:130px 0;min-height:620px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.why-band>.container{width:100%}
+.why-band::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(2,11,25,.93),rgba(1,48,107,.8) 52%,rgba(1,48,107,.55));z-index:0}
+.why-band>.container{position:relative;z-index:1}
+.why-band h2{color:#fff!important}.why-band .eyebrow{color:var(--sky)}
+.why-band .why-list li{color:#fff}.why-band .why-list i{color:var(--sky)}
+.why-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
+.why-grid h2{font-size:clamp(24px,2.8vw,31px);font-weight:800;color:var(--navy);margin-bottom:22px}
+.why-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:13px}
+.why-list li{display:flex;align-items:center;gap:11px;font-size:15.5px;font-weight:700}
+.why-list i{color:var(--blue);font-size:18px}
+.steps{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:#fff;padding:28px 22px;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh-s)}
+.step{flex:1;text-align:center;padding:0 6px}
+.step-c{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:var(--sky);font:400 14px var(--f-display);box-shadow:0 0 0 4px #e7f5fc;display:flex;align-items:center;justify-content:center}
+.step h4{font-size:13.5px;color:var(--navy);margin-bottom:5px}.step p{font-size:12.5px;color:var(--body);line-height:1.45}
+.step-arrow{color:var(--sky);margin-top:13px}
+/* cta banner */
+.cta{position:relative;background:url('https://i.ibb.co.com/3b8LVBt/Recent-Projects.jpg') center/cover;padding:56px 0;color:#fff}
+.cta::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,11,25,.9),rgba(1,48,107,.74) 60%,rgba(1,48,107,.5))}
+.cta-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:6px}.cta p{font-size:16px;color:#dff0fa}
+/* testimonials + faq */
+.arrow{width:36px;height:36px;min-width:36px;border-radius:50%;border:1px solid var(--line);background:var(--light);color:var(--blue);cursor:pointer;transition:var(--t)}
+.arrow:hover{background:var(--navy);color:#fff}
+.stars{color:#f5b400;font-size:14px;letter-spacing:2px}
+.t-viewport{overflow:hidden;margin:0 -12px;padding:6px 0 14px;touch-action:pan-y}
+.t-track{display:flex;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
+.t-slide{flex:0 0 50%;padding:0 12px}
+.t-card{position:relative;height:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 26px;box-shadow:var(--sh-s);display:flex;flex-direction:column;gap:18px}
+.t-mark{position:absolute;top:24px;right:26px;font-size:34px;color:#cdebf8}
+.t-card .stars{margin-right:50px}
+.t-quote{font-size:15px;line-height:1.7;color:var(--dark);flex:1}
+.t-person{display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
+.t-photo{width:62px;height:62px;min-width:62px;border-radius:50%;object-fit:cover;border:3px solid #cdebf8;background:var(--navy)}
+.t-initials{display:flex;align-items:center;justify-content:center;color:#fff;font:400 18px var(--f-display)}
+.t-person strong{display:block;font-size:15.5px;color:var(--navy)}.t-person span{font-size:13px;color:var(--muted)}
+.t-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.t-dots{display:flex;gap:8px}
+.t-dot{width:10px;height:10px;border-radius:10px;border:none;padding:0;background:#c6d7e5;cursor:pointer;transition:var(--t)}
+.t-dot.active{width:28px;background:var(--sky)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:start}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq{background:var(--light);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:var(--t)}
+.faq.active{background:#fff;box-shadow:var(--sh-s)}.faq.hidden{display:none}
+.faq-q{width:100%;background:none;border:none;padding:15px 18px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 14.5px var(--f-body);color:var(--navy);cursor:pointer}
+.faq-q i{color:var(--sky);font-size:13px;transition:transform .3s}.faq.active .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s}
+.faq-a p{padding:0 18px 16px;font-size:14px;color:var(--body);line-height:1.65}
+.faq-more{text-align:center;margin-top:30px}
+/* contact */
+.contact-sec{position:relative;background:url('https://i.ibb.co.com/JwxkFX3T/Hero.jpg') center/cover;padding:76px 0}
+.contact-grid{position:relative;z-index:2;display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:center}
+.contact-left{color:#fff}.contact-left .eyebrow{color:var(--sky)}
+.contact-left h2{font-size:clamp(30px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+.contact-left>p{font-size:16px;color:#e2eef8;margin-bottom:28px;max-width:440px}
+.info{list-style:none;display:flex;flex-direction:column;gap:16px}
+.info li{display:flex;align-items:center;gap:14px;font-size:15.5px;font-weight:600}
+.info i{width:36px;height:36px;border-radius:50%;background:rgba(41,171,226,.16);color:var(--sky);display:flex;align-items:center;justify-content:center;font-size:15px}
+.quote-card{background:rgba(255,255,255,.97);border-radius:var(--r);padding:32px 34px;box-shadow:var(--sh-l)}
+.quote-card h3{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.full{grid-column:span 2}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;font:14px var(--f-body);color:var(--dark);background:#f7fbfd}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:none;border-color:var(--sky);background:#fff;box-shadow:0 0 0 3px rgba(41,171,226,.2)}
+.form-status{margin-top:12px;font-size:13.5px;font-weight:600;color:#0d8a4b;display:none}
+/* footer */
+.footer{background:var(--ink);color:#cfdcea;border-top:3px solid var(--sky);padding:56px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.35fr .85fr .95fr .85fr;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-logo{display:inline-block;margin-bottom:16px}
+.foot-logo img{height:72px;width:auto;mix-blend-mode:lighten}
+.footer h4{color:#fff;font-size:16px;margin-bottom:16px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{font-size:14px;color:#c5d4e4;transition:var(--t)}.foot-links a:hover{color:var(--sky);padding-left:5px}
+.foot-soc{display:flex;gap:12px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;background:var(--royal);color:#fff;display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.foot-soc a:hover{background:var(--sky);color:var(--navy);color:#fff;transform:translateY(-3px)}
+.foot-bottom{padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#8fa3ba}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(2,11,25,.88);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:780px;width:100%;max-height:92vh;overflow:auto;box-shadow:var(--sh-l);position:relative}
+.modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(1,48,107,.9);color:#fff;border:none;font-size:18px;cursor:pointer;z-index:10}
+.modal-img{width:100%;max-height:440px;object-fit:cover}
+.modal-body{padding:24px 28px}.modal-body h3{font-size:22px;color:var(--navy);margin-bottom:8px}
+.modal-body p{color:var(--body);font-size:15px;margin-bottom:18px}
+/* responsive */
+@media(max-width:1080px){.about-grid{grid-template-columns:1fr 1fr}.pills{grid-column:span 2;display:grid;grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.menu,.header>.container>.btn{display:none}.mobile-toggle{display:block}
+.menu.open{display:flex;flex-direction:column;position:absolute;top:82px;left:0;width:100%;background:var(--ink);padding:20px 24px;box-shadow:var(--sh-l);border-top:1px solid rgba(41,171,226,.2);align-items:flex-start;gap:14px}
+.menu.open .dropdown{display:none}
+.services-grid,.contact-grid,.faq-grid{grid-template-columns:1fr}.t-slide{flex-basis:100%}.port-grid{grid-template-columns:repeat(2,1fr)}.promo{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){.about-grid,.pills,.port-grid,.form-grid,.foot-grid{grid-template-columns:1fr}.pills,.full{grid-column:span 1}
+.svc{grid-template-columns:1fr}.steps{flex-direction:column;align-items:center}.step-arrow{transform:rotate(90deg);margin:4px 0}
+.scroll-ind{display:none}.why-inner{flex-direction:column;align-items:flex-start}.quote-card{padding:24px 20px}}
+
+/* ---- v3 additions ---- */
+.menu-cta{display:none}
+.promo{min-height:260px}
+.promo-play{border:none;cursor:pointer;transition:var(--t)}.promo-play:hover{transform:scale(1.08)}
+.cta{padding:78px 0;overflow:hidden;isolation:isolate}
+.cta::after{content:'';position:absolute;inset:18px;border:1.5px solid rgba(41,171,226,.5);border-radius:20px;pointer-events:none;z-index:0}
+.cta-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(41,171,226,.35),transparent 65%);right:-80px;top:-120px;animation:pulse 5s ease-in-out infinite;pointer-events:none}
+.cta-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+.cta-c{position:absolute;width:38px;height:38px;border:4px solid var(--sky);z-index:1;pointer-events:none}
+.cta-c.tl{top:18px;left:18px;border-right:0;border-bottom:0;border-top-left-radius:20px}.cta-c.tr{top:18px;right:18px;border-left:0;border-bottom:0;border-top-right-radius:20px}
+.cta-c.bl{bottom:18px;left:18px;border-right:0;border-top:0;border-bottom-left-radius:20px}.cta-c.br{bottom:18px;right:18px;border-left:0;border-top:0;border-bottom-right-radius:20px}
+.cta-tag{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+.cta-tag i{font-size:16px}
+.cta h2::after{content:'';display:block;width:70px;height:4px;border-radius:4px;background:var(--sky);margin-top:12px}
+.cta-in{padding:0 20px}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+.t-shot{margin:-30px -28px 0;height:170px;overflow:hidden;border-radius:var(--r) var(--r) 0 0;position:relative}
+.t-shot img{width:100%;height:100%;object-fit:cover}
+.t-shot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,48,107,.05),rgba(2,11,25,.55))}
+.t-card .t-mark{top:16px;right:20px;color:#fff;z-index:2;font-size:28px}
+.t-card .stars{margin-right:0}
+.vmodal-box{background:#000;border-radius:14px;max-width:980px;width:100%;position:relative;box-shadow:var(--sh-l);overflow:hidden}
+.vmodal-box .modal-close{top:10px;right:10px}
+.v-frame{position:relative;aspect-ratio:16/9;background:#000}
+.v-frame video,.v-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;padding:20px;background:center/cover}
+.v-empty::before{content:'';position:absolute;inset:0;background:rgba(2,11,25,.7)}.v-empty>*{position:relative}
+.foot-contact{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:16px;font-size:13.5px;color:#c5d4e4}
+.foot-contact i{color:var(--sky);width:18px}
+.to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:none;background:var(--sky);color:var(--navy);font-size:16px;cursor:pointer;box-shadow:var(--sh-m);z-index:900;opacity:0;visibility:hidden;transform:translateY(10px);transition:var(--t)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.nav-link,.btn{-webkit-tap-highlight-color:transparent}
+@media(max-width:1180px){.steps{flex-wrap:wrap}.step{flex:1 1 40%}.step-arrow{display:none}}
+@media(max-width:1024px){.scroll-ind{display:none}.promo{min-height:240px}
+ .hero-actions{gap:10px}.hero-actions .btn,.hero-actions .btn-glass{padding:9px 14px;font-size:11.5px}.hero-eyebrow::before,.hero-eyebrow::after{width:16px}}
+@media(max-width:768px){
+ .hero-wrap{position:relative;inset:auto;background:linear-gradient(180deg,var(--ink),#03214a)}
+ .hero-content{max-width:none;padding:34px 0 44px;text-shadow:none}
+ .hero h1{font-size:clamp(24px,6.5vw,34px)}.hero p{font-size:15px}.hero-eyebrow{font-size:11px;letter-spacing:2px}
+ .hero-actions .btn,.hero-actions .btn-glass{padding:13px 24px;font-size:13.5px}}
+@media(max-width:860px){
+ .menu.open{top:100%;max-height:calc(100vh - 80px);overflow-y:auto}.menu.open .menu-cta{display:block;width:100%}.menu.open .menu-cta .btn{width:100%}
+ .menu.open .dropdown{display:none}.mobile-toggle{width:44px;height:44px}
+ .cta-in{flex-direction:column;align-items:flex-start;text-align:left}}
+@media(max-width:640px){
+ .topbar{padding:7px 0;font-size:11.5px}.topbar-in{flex-direction:column;gap:6px;text-align:center}
+ .top-badges{gap:10px;justify-content:center}.top-badges .divider{height:11px}
+ .top-right{gap:10px;justify-content:center}.top-socials{border-left:0;padding-left:0;gap:14px}
+ .top-right>a{max-width:100%;overflow-wrap:anywhere}
+ .nav-in{height:68px}.logo img{height:48px}
+ .hero-eyebrow{font-size:11px;letter-spacing:2px}.hero-eyebrow::after{display:none}
+ .hero-actions .btn,.hero-actions .btn-glass{width:100%;justify-content:center}
+ .section{padding:56px 0}.why-band{padding:70px 0;min-height:0}
+ .promo{padding:28px 22px;min-height:300px}.promo-left{flex-direction:column;align-items:flex-start}
+ .cta{padding:56px 0}.cta::after{inset:10px}.cta-c{width:26px;height:26px}.cta-c.tl,.cta-c.tr{top:10px}.cta-c.bl,.cta-c.br{bottom:10px}.cta-c.tl,.cta-c.bl{left:10px}.cta-c.tr,.cta-c.br{right:10px}
+ .cta .btn{width:100%}.t-shot{height:150px}.steps{padding:22px 14px}.step{flex-basis:100%}
+ .foot-bottom{flex-direction:column;text-align:center}.container{padding:0 18px}}
+@media(max-width:1080px){.foot-grid>div:first-child{grid-column:span 2}}
+@media(max-width:640px){.foot-grid{gap:28px;text-align:left}.foot-grid>div:first-child{grid-column:auto}.foot-bottom{align-items:center}.to-top{right:12px;bottom:12px}}
+@media(max-width:380px){.top-badges span{font-size:10.5px}.logo img{height:42px}}
+
+/* hero text: sits on the left edge of the image and scales with the image size */
+@media(min-width:769px){
+ .hero{container-type:inline-size}
+ .hero-wrap .container{max-width:none;padding-left:clamp(24px,5cqw,96px);padding-right:24px}
+ .hero-content{max-width:52cqw;padding:0}
+ .hero h1{font-size:clamp(16px,2.6cqw,42px);line-height:1.25;margin-bottom:1.4cqw}
+ .hero p{font-size:clamp(11px,1.15cqw,17px);max-width:40cqw;margin-bottom:2cqw;line-height:1.55}
+ .hero-eyebrow{font-size:clamp(8px,.9cqw,13px);margin-bottom:1.2cqw}
+ .hero-actions .btn,.hero-actions .btn-glass{padding:clamp(8px,.9cqw,13px) clamp(12px,1.7cqw,24px);font-size:clamp(10px,.95cqw,13.5px)}
+}
+.promo{container-type:inline-size}
+.promo-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.promo-bg iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;min-width:100%;height:max(100%,56.25cqw);aspect-ratio:16/9}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container topbar-in">
+  <div class="top-badges">
+    <span><i class="fa-solid fa-certificate"></i> FAA Certified Remote Pilot</span><span class="divider"></span>
+    <span><i class="fa-solid fa-shield-halved"></i> Licensed &amp; Insured</span>
+  </div>
+  <div class="top-right">
+    <a href="mailto:gerry@nutmegaerialmedia.com"><i class="fa-solid fa-envelope"></i> gerry@nutmegaerialmedia.com</a>
+    <div class="top-socials">
+      <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</div></div>
+
+<header class="header"><div class="container nav-in">
+  <a href="#home" class="logo"><img src="https://i.ibb.co.com/pt6qt2h/Nutmeg-Aerial-Media-Dark-Background.jpg" alt="Nutmeg Aerial Media - Perspective Elevated" /></a>
+  <ul class="menu" id="menu">
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li>
+      <a href="#services" class="nav-link">Services <i class="fa-solid fa-chevron-down" style="font-size:11px"></i></a>
+      <ul class="dropdown">
+        <li><a href="#services"><i class="fa-solid fa-house-chimney"></i> Real Estate &amp; Private Homes</a></li>
+        <li><a href="#services"><i class="fa-solid fa-golf-ball-tee"></i> Golf Courses &amp; Resorts</a></li>
+        <li><a href="#services"><i class="fa-solid fa-shield-halved"></i> Property &amp; Roof Inspections</a></li>
+        <li><a href="#services"><i class="fa-solid fa-helmet-safety"></i> Construction Progress</a></li>
+        <li><a href="#services"><i class="fa-solid fa-seedling"></i> Agriculture &amp; Farmland</a></li>
+        <li><a href="#services"><i class="fa-solid fa-star"></i> Special Events</a></li>
+        <li><a href="#services"><i class="fa-solid fa-film"></i> Promotional Media</a></li>
+      </ul>
+    </li>
+    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+    <li><a href="#process" class="nav-link">Our Process</a></li>
+    <li><a href="#faq" class="nav-link">FAQ</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+    <li class="menu-cta"><a href="#contact" class="btn">Request A Quote <i class="fa-solid fa-arrow-right"></i></a></li>
+  </ul>
+  <a href="#contact" class="btn">Request A Quote <i class="fa-solid fa-arrow-right"></i></a>
+  <button class="mobile-toggle" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+</div></header>
+
+<section class="hero" id="home">
+  <div class="hero-media"><img class="hero-img" src="https://i.ibb.co.com/ksJLYNYs/Hero-img.png" alt="Aerial view captured by Nutmeg Aerial Media" fetchpriority="high" /><div class="hero-shade"></div></div>
+  <div class="hero-wrap"><div class="container"><div class="hero-content">
+    <div class="hero-eyebrow">Professional Aerial Photography &amp; Videography</div>
+    <h1>See Your World From a <span>Higher Perspective.</span></h1>
+    <p>Capturing properties, landscapes, projects, and special moments through professional aerial photography and videography.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Request A Quote <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#portfolio" class="btn-glass"><i class="fa-solid fa-circle-play"></i> Explore Our Work</a>
+    </div>
+  </div></div></div>
+  <a href="#about" class="scroll-ind" aria-label="Scroll down"><div class="mouse"><div class="wheel"></div></div><span>Scroll Down</span></a>
+</section>
+
+<section class="section" id="about"><div class="container"><div class="about-grid">
+  <div class="about-img"><img src="https://i.ibb.co.com/d4PfgNcg/About.jpg" alt="Gerry Bagley - Nutmeg Aerial Media pilot" loading="lazy" /></div>
+  <div class="about-content">
+    <div class="eyebrow left">About Nutmeg Aerial Media</div>
+    <h2>Meet Your Aerial Media Professional</h2>
+    <p>Gerry Bagley is the owner and pilot behind Nutmeg Aerial Media. With a passion for aerial imaging and a commitment to quality, we provide stunning visuals that tell your story from a unique perspective.</p>
+    <div class="about-bottom">
+      <ul class="check-list">
+        <li><i class="fa-solid fa-circle-check"></i> FAA Certified Remote Pilot</li>
+        <li><i class="fa-solid fa-circle-check"></i> Licensed &amp; Insured</li>
+        <li><i class="fa-solid fa-circle-check"></i> Professional &amp; Reliable</li>
+      </ul>
+      <div class="signature">Gerry Bagley</div>
+    </div>
+  </div>
+  <div class="pills">
+    <div class="pill"><div class="icon-circle"><i class="fa-solid fa-camera"></i></div><span>Stunning Aerial Imagery</span></div>
+    <div class="pill"><div class="icon-circle"><i class="fa-solid fa-shield-halved"></i></div><span>Professional &amp; Fully Insured</span></div>
+    <div class="pill"><div class="icon-circle"><i class="fa-solid fa-star"></i></div><span>Exceptional Quality</span></div>
+    <div class="pill"><div class="icon-circle"><i class="fa-solid fa-handshake"></i></div><span>Trusted by Clients</span></div>
+  </div>
+</div></div></section>
+
+<section class="section alt" id="services"><div class="container">
+  <div class="sec-head">
+    <div class="eyebrow">Our Services</div>
+    <h2 class="sec-title">Professional Aerial Services</h2>
+    <p class="sec-sub">From properties and landscapes to special events, we bring every perspective into focus.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-thumb"><img src="https://i.ibb.co.com/mrBV2sNv/Service-1-Real-Estate-Homes.jpg" alt="Real Estate & Private Homes" loading="lazy" /></div>
+      <div class="svc-body"><div class="icon-circle"><i class="fa-solid fa-house-chimney"></i></div><div>
+        <h3>Real Estate &amp; Private Homes</h3><p>Showcase residential and commercial properties with stunning aerial views.</p>
+        <button class="link-btn svc-btn" data-desc="Elevate listings with high-resolution HDR aerial photography, cinematic 4K flyovers, and neighborhood highlights that help buyers connect with the setting right away.">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </div></div>
+    </div>
+    <div class="svc">
+      <div class="svc-thumb"><img src="https://i.ibb.co.com/rRK5jfv2/Service-2-Golf-Courses-Resorts.jpg" alt="Golf Courses & Resorts" loading="lazy" /></div>
+      <div class="svc-body"><div class="icon-circle"><i class="fa-solid fa-golf-ball-tee"></i></div><div>
+        <h3>Golf Courses &amp; Resorts</h3><p>Capture golf courses and resort destinations from above.</p>
+        <button class="link-btn svc-btn" data-desc="Hole-by-hole aerial flyovers, clubhouse panoramas, and sweeping resort visuals designed for marketing campaigns, memberships, and course guides.">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </div></div>
+    </div>
+    <div class="svc">
+      <div class="svc-thumb"><img src="https://i.ibb.co.com/XktvTNkD/Service-3-Property-Roof-Inspections.jpg" alt="Property & Roof Inspections" loading="lazy" /></div>
+      <div class="svc-body"><div class="icon-circle"><i class="fa-solid fa-shield-halved"></i></div><div>
+        <h3>Property &amp; Roof Inspections</h3><p>Document roofs and property conditions safely and accurately.</p>
+        <button class="link-btn svc-btn" data-desc="Skip the ladder. Sharp close-range imagery of roofs, gutters, chimneys, solar arrays, and storm damage for insurance and maintenance records.">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </div></div>
+    </div>
+    <div class="svc">
+      <div class="svc-thumb"><img src="https://i.ibb.co.com/FLGMSyx4/Service-4-Construction-Progress.jpg" alt="Construction Progress" loading="lazy" /></div>
+      <div class="svc-body"><div class="icon-circle"><i class="fa-solid fa-helmet-safety"></i></div><div>
+        <h3>Construction Progress</h3><p>Track construction progress with scheduled aerial documentation.</p>
+        <button class="link-btn svc-btn" data-desc="Keep stakeholders informed with repeatable waypoint flights, milestone photo logs, and full-site overviews from groundbreaking to completion.">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </div></div>
+    </div>
+    <div class="svc">
+      <div class="svc-thumb"><img src="https://i.ibb.co.com/4wN97bf6/Service-5-Agriculture-Farmland.jpg" alt="Agriculture & Farmland" loading="lazy" /></div>
+      <div class="svc-body"><div class="icon-circle"><i class="fa-solid fa-seedling"></i></div><div>
+        <h3>Agriculture &amp; Farmland</h3><p>Capture farmland and agricultural landscapes in vivid detail.</p>
+        <button class="link-btn svc-btn" data-desc="Document acreage, crop rows, orchards, and rural land boundaries with clear high-altitude photography and terrain overviews.">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </div></div>
+    </div>
+    <div class="svc">
+      <div class="svc-thumb"><img src="https://i.ibb.co.com/j9VtnxG1/Service-6-Special-Event.jpg" alt="Special Events" loading="lazy" /></div>
+      <div class="svc-body"><div class="icon-circle"><i class="fa-solid fa-star"></i></div><div>
+        <h3>Special Events</h3><p>Preserve unforgettable moments from the sky.</p>
+        <button class="link-btn svc-btn" data-desc="Outdoor concerts, tournaments, festivals, and private celebrations captured safely and discreetly with FAA-compliant flights.">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </div></div>
+    </div>
+  </div>
+  <div class="promo">
+    <div class="promo-bg" aria-hidden="true"><iframe src="https://player.vimeo.com/video/876937063?autoplay=1&muted=1&loop=1&background=1" title="Promotional Media background video" loading="lazy" tabindex="-1" allow="autoplay; fullscreen; picture-in-picture" frameborder="0"></iframe></div>
+    <div class="promo-left">
+      <button class="promo-play" id="promoPlay" aria-label="Play promotional video"><i class="fa-solid fa-play"></i></button>
+      <div><h3>Promotional Media</h3><p>Create engaging visuals for business promotion, marketing campaigns, and destination showcases.</p></div>
+    </div>
+    <button class="btn" id="promoBtn">Watch Video <i class="fa-solid fa-circle-play"></i></button>
+  </div>
+</div></section>
+
+<section class="section" id="portfolio"><div class="container">
+  <div class="sec-head">
+    <div class="eyebrow">Our Portfolio</div>
+    <h2 class="sec-title">Recent Work</h2>
+    <p class="sec-sub">A glimpse of our latest aerial projects.</p>
+  </div>
+  <div class="filters">
+    <button class="filter active" data-filter="all">All Projects</button>
+    <button class="filter" data-filter="realestate">Real Estate</button>
+    <button class="filter" data-filter="commercial">Commercial &amp; Construction</button>
+    <button class="filter" data-filter="landscape">Landscapes &amp; Resorts</button>
+    <button class="filter" data-filter="events">Events &amp; Promo</button>
+  </div>
+  <div class="port-grid" id="portGrid"></div>
+  <div class="port-cta"><button class="btn" id="moreBtn">View More <i class="fa-solid fa-arrow-right"></i></button></div>
+</div></section>
+
+<section class="why-band" id="process"><div class="container"><div class="why-grid">
+  <div>
+    <div class="eyebrow left">Why Choose Nutmeg Aerial Media?</div>
+    <h2>Experience. Quality. Results.</h2>
+    <div class="why-inner">
+      <ul class="why-list">
+        <li><i class="fa-solid fa-circle-check"></i> FAA Certified Pilot</li>
+        <li><i class="fa-solid fa-circle-check"></i> Fully Insured</li>
+        <li><i class="fa-solid fa-circle-check"></i> Professional Quality</li>
+        <li><i class="fa-solid fa-circle-check"></i> Fast Turnaround</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="eyebrow left">Our Process</div>
+    <h2>Simple Process. Stunning Results.</h2>
+    <div class="steps">
+      <div class="step"><div class="step-c">01</div><h4>Tell Us About Your Project</h4><p>Share location, goals, and shots you want.</p></div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step"><div class="step-c">02</div><h4>Discuss Your Requirements</h4><p>We confirm airspace, weather, and your quote.</p></div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step"><div class="step-c">03</div><h4>Capture From Above</h4><p>Licensed, insured on-site flight in 4K and HDR.</p></div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step"><div class="step-c">04</div><h4>Receive Your Visuals</h4><p>Edited files delivered through a private link.</p></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="cta"><span class="cta-glow"></span><span class="cta-dots"></span><span class="cta-c tl"></span><span class="cta-c tr"></span><span class="cta-c bl"></span><span class="cta-c br"></span><div class="container cta-in">
+  <div style="position:relative"><div class="cta-tag"><i class="fa-solid fa-plane-up"></i> Ready For Take-Off?</div><h2>Let's Capture Your Vision.</h2><p>Get a quote today and see the difference aerial perspective can make.</p></div>
+  <a href="#contact" class="btn" style="position:relative">Request A Quote <i class="fa-solid fa-arrow-right"></i></a>
+</div></section>
+
+<section class="section alt" id="testimonials"><div class="container">
+  <div class="sec-head">
+    <div class="eyebrow">Client Testimonials</div>
+    <h2 class="sec-title">What Our Clients Say</h2>
+    <p class="sec-sub">Real projects, real results from across Connecticut and New England.</p>
+  </div>
+  <div class="t-slider" id="tSlider" aria-roledescription="carousel" aria-label="Client testimonials">
+    <div class="t-viewport"><div class="t-track" id="tTrack"></div></div>
+    <div class="t-nav">
+      <button class="arrow" id="prevT" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="arrow" id="nextT" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="faq"><div class="container">
+  <div class="sec-head">
+    <div class="eyebrow">Frequently Asked Questions</div>
+    <h2 class="sec-title">Common Questions. Clear Answers.</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-list">
+      <div class="faq"><button class="faq-q" aria-expanded="false"><span>What types of aerial photography services do you offer?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Aerial photography and 4K videography for real estate, golf courses and resorts, property and roof inspections, construction progress, farmland, special events, and promotional media.</p></div></div>
+      <div class="faq"><button class="faq-q" aria-expanded="false"><span>Do you provide video as well as photos?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Yes. We capture HDR aerial photographs and stabilized 4K aerial video, tailored to your project.</p></div></div>
+      <div class="faq"><button class="faq-q" aria-expanded="false"><span>What happens if the weather is poor on shoot day?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Safety and image quality come first. If wind, rain, or fog gets in the way, we reschedule at no extra charge.</p></div></div>
+      <div class="faq hidden"><button class="faq-q" aria-expanded="false"><span>Which areas do you cover?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>We fly across Connecticut and throughout New England. For locations farther out, mention the address in your quote request.</p></div></div>
+      <div class="faq hidden"><button class="faq-q" aria-expanded="false"><span>Do I need to be on site during the flight?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Not always. For most real estate and property shoots we only need access details and any areas to focus on. We'll confirm before the flight.</p></div></div>
+    <div class="faq hidden"><button class="faq-q" aria-expanded="false"><span>Do you offer discounts for repeat or bulk projects?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Yes. Ongoing work such as monthly construction progress flights or multiple listings can be scheduled at a package rate. Ask for details in your quote request.</p></div></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq"><button class="faq-q" aria-expanded="false"><span>Are you FAA certified and insured?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Yes. Gerry Bagley is an FAA Part 107 Certified Remote Pilot, and Nutmeg Aerial Media is licensed and insured for every flight.</p></div></div>
+      <div class="faq"><button class="faq-q" aria-expanded="false"><span>How quickly will I receive my edited files?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Photo packages are typically delivered within 24 to 48 hours. Edited 4K videos and construction reels usually take 3 to 5 business days.</p></div></div>
+      <div class="faq"><button class="faq-q" aria-expanded="false"><span>Can you fly in restricted airspace near airports?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>In most controlled airspace we can request FAA LAANC authorization before your shoot. Include the property address when you request a quote.</p></div></div>
+      <div class="faq hidden"><button class="faq-q" aria-expanded="false"><span>How is pricing calculated?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Pricing depends on location, project type, shot list, and whether you need photos, video, or both. Request a quote and we'll send a clear, itemized estimate.</p></div></div>
+      <div class="faq hidden"><button class="faq-q" aria-expanded="false"><span>Can I use the photos and video for marketing?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Yes. Usage terms for listings, websites, social media, and advertising are spelled out in your quote, so you know exactly how you can use your files.</p></div></div>
+    </div>
+  </div>
+  <div class="faq-more"><button class="btn" id="faqMore">View More Questions <i class="fa-solid fa-chevron-down"></i></button></div>
+</div></section>
+
+<section class="contact-sec" id="contact"><div class="container"><div class="contact-grid">
+  <div class="contact-left">
+    <div class="eyebrow left">Contact Us</div>
+    <h2>Get In Touch</h2>
+    <p>We'd love to hear from you. Send us a message about your project.</p>
+    <ul class="info">
+      <li><i class="fa-solid fa-envelope"></i><a href="mailto:gerry@nutmegaerialmedia.com">gerry@nutmegaerialmedia.com</a></li>
+      <li><i class="fa-solid fa-location-dot"></i><span>Connecticut &amp; surrounding New England</span></li>
+      <li><i class="fa-solid fa-certificate"></i><span>FAA Part 107 Certified &amp; Fully Insured</span></li>
+    </ul>
+  </div>
+  <div class="quote-card">
+    <h3>Request a Quote</h3>
+    <form id="quoteForm">
+      <div class="form-grid">
+        <input type="text" id="fName" placeholder="Full Name" aria-label="Full Name" required />
+        <input type="email" id="fEmail" placeholder="Email Address" aria-label="Email Address" required />
+        <input type="tel" id="fPhone" placeholder="Phone Number" aria-label="Phone Number" />
+        <select id="fService" aria-label="Service Required" required>
+          <option value="">Service Required</option>
+          <option>Real Estate &amp; Private Homes</option><option>Golf Courses &amp; Resorts</option>
+          <option>Property &amp; Roof Inspections</option><option>Construction Progress</option>
+          <option>Agriculture &amp; Farmland</option><option>Special Events</option><option>Promotional Media</option>
+        </select>
+        <input type="text" id="fLocation" placeholder="Project Location / Address" aria-label="Project Location" />
+        <input type="text" id="fDate" placeholder="Select Date" aria-label="Select Date" onfocus="this.type='date';try{this.showPicker()}catch(e){}" onblur="if(!this.value)this.type='text'" />
+        <textarea id="fDetails" class="full" rows="3" placeholder="Project Details..." aria-label="Project Details" required></textarea>
+        <button type="submit" class="btn full" style="padding:14px">Send Request <i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+      <div class="form-status" id="formStatus"><i class="fa-solid fa-circle-check"></i> Your email app is opening with the request filled in. Press send there to finish.</div>
+    </form>
+  </div>
+</div></div></section>
+
+<footer class="footer"><div class="container">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo"><img src="https://i.ibb.co.com/pt6qt2h/Nutmeg-Aerial-Media-Dark-Background.jpg" alt="Nutmeg Aerial Media" /></div>
+      <p style="font-size:13.5px;color:#b9c9da;max-width:280px">FAA Certified, Licensed &amp; Insured aerial photography and videography across Connecticut &amp; New England.</p>
+    </div>
+    <div><h4>Quick Links</h4><ul class="foot-links" id="fQuick"></ul></div>
+    <div><h4>Our Services</h4><ul class="foot-links" id="fServ"></ul></div>
+    <div><h4>Follow Us</h4><div class="foot-soc" id="fSoc"></div><ul class="foot-contact" id="fContact"></ul></div>
+  </div>
+  <div class="foot-bottom"><span>&copy; <span id="year">2026</span> Nutmeg Aerial Media. All Rights Reserved.</span><span>Perspective Elevated | Connecticut, USA</span></div>
+</div></footer>
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="mClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="" class="modal-img" id="mImg" />
+    <div class="modal-body">
+      <h3 id="mTitle"></h3><p id="mDesc"></p>
+      <a href="#contact" class="btn" id="mCta">Request A Quote <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+
+/* mobile menu */
+const menu=$('#menu'),menuBtn=$('#menuBtn');
+function setMenu(o){menu.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o);menuBtn.innerHTML=o?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'}
+menuBtn.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+$$('.menu a').forEach(l=>l.addEventListener('click',()=>setMenu(false)));
+addEventListener('resize',()=>{if(innerWidth>860)setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* active nav on scroll */
+const secs=$$('section[id]'),links=$$('.menu>li>.nav-link');
+function onScroll(){let cur='home';secs.forEach(s=>{if(scrollY>=s.offsetTop-130)cur=s.id});
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* modal */
+const modal=$('#modal');
+function openModal(title,img,desc,cta){$('#mTitle').textContent=title;$('#mImg').src=img;$('#mImg').alt=title;$('#mDesc').textContent=desc;
+  $('#mCta').style.display=cta===false?'none':'';modal.classList.add('open');$('#mClose').focus()}
+function closeModal(){modal.classList.remove('open')}
+$('#mClose').addEventListener('click',closeModal);$('#mCta').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$$('.svc-btn').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.svc');
+  openModal(c.querySelector('h3').textContent,c.querySelector('img').src,b.dataset.desc)}));
+
+/* portfolio: all 14 images, filter + view more */
+const B='https://i.ibb.co.com/';
+const projects=[
+ ['3mr2qt0Q/Recent-Projects1','realestate','Real Estate','Luxury Residential Estate'],
+ ['vyzNchx/Recent-Projects3','landscape','Golf & Resorts','Championship Golf Course'],
+ ['3mdqpY3m/Recent-Projects9','events','Promotional Media','Coastal Harbor & Marina'],
+ ['FLk3w8R3/Recent-Projects4','commercial','Construction','Commercial Site Development'],
+ ['DTLn8xL/Recent-Projects5','landscape','Agriculture','Sunrise Farmland & Fields'],
+ ['3b8LVBt/Recent-Projects','landscape','Destination Showcase','Scenic Lighthouse Coastline'],
+ ['w8rZPRR/Recent-Projects2','realestate','Real Estate','Waterfront Private Home'],
+ ['Zp55w5cT/Recent-Projects6','events','Special Events','Outdoor Festival Coverage'],
+ ['jvcss2T3/Recent-Projects7','realestate','Property Inspection','Suburban Property & Roof Overview'],
+ ['hFzsKC7p/Recent-Projects8','commercial','Inspections','Commercial Facility Roof Survey'],
+ ['CspwmjSz/Recent-Projects10','landscape','Landscapes','New England Autumn Vista'],
+ ['hx5Ft86n/Recent-Projects11','commercial','Construction','Multi-Unit Build Milestone'],
+ ['5hPbpWLS/Recent-Projects12','realestate','Real Estate','Custom Architectural Residence'],
+ ['99C3bWrw/Recent-Projects13','events','Promotional Media','Signature Aerial Brand Showcase']
+];
+const grid=$('#portGrid');
+grid.innerHTML=projects.map(p=>`<button class="proj" data-cat="${p[1]}" aria-label="${p[3]}"><img src="${B+p[0]}.jpg" alt="${p[3]}" loading="lazy"><div class="proj-ov"><span class="proj-cat">${p[2].replace('&','&amp;')}</span><h4>${p[3].replace('&','&amp;')}</h4></div></button>`).join('');
+const cards=$$('.proj');let filter='all',expanded=false;
+function renderPort(){
+  let shown=0;
+  cards.forEach(c=>{
+    const match=filter==='all'||c.dataset.cat===filter;
+    const visible=match&&(filter!=='all'||expanded||shown<6);
+    if(match&&filter==='all')shown++;
+    c.style.display=visible?'':'none';
+  });
+  $('#moreBtn').parentElement.style.display=filter==='all'?'':'none';
+  $('#moreBtn').innerHTML=expanded?'Show Less <i class="fa-solid fa-arrow-up"></i>':'View More <i class="fa-solid fa-arrow-right"></i>';
+}
+$('#moreBtn').addEventListener('click',()=>{expanded=!expanded;renderPort()});
+$$('.filter').forEach(b=>b.addEventListener('click',()=>{
+  $$('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderPort()}));
+cards.forEach(c=>c.addEventListener('click',()=>openModal(c.querySelector('h4').textContent,c.querySelector('img').src,
+  c.querySelector('.proj-cat').textContent+' project captured by Nutmeg Aerial Media with FAA-certified aerial photography and 4K video.')));
+renderPort();
+
+/* testimonials slider — put each client's real photo URL in img:'' (blank shows initials) */
+const T=[
+ {p:'3mr2qt0Q/Recent-Projects1',img:'',q:'Nutmeg Aerial Media delivered breathtaking aerial photography for our listing. The property sold in under two weeks. Highly professional!',n:'Sarah Mitchell',r:'Real Estate Agent'},
+ {p:'FLk3w8R3/Recent-Projects4',img:'',q:'Gerry captured monthly progress shots of our build on schedule and with crystal-clear detail. Our stakeholders loved every update.',n:'David Reynolds',r:'Senior Project Manager'},
+ {p:'vyzNchx/Recent-Projects3',img:'',q:'Our golf course promo video exceeded every expectation. Smooth 4K flyovers and a fast turnaround!',n:'Elena Carter',r:'Resort Marketing Director'},
+ {p:'hFzsKC7p/Recent-Projects8',img:'',q:'The roof inspection footage showed us damage we never would have spotted from the ground. Saved us a costly ladder visit.',n:'Michael Torres',r:'Commercial Property Owner'},
+ {p:'Zp55w5cT/Recent-Projects6',img:'',q:'The aerial shots of our outdoor wedding are the highlight of the whole album. Gerry was discreet and easy to work with.',n:'Jessica Hale',r:'Event Planner'},
+ {p:'DTLn8xL/Recent-Projects5',img:'',q:'Clear, detailed field imagery that helped us plan drainage and planting for the season. Reliable and on time.',n:'Robert Lindqvist',r:'Farm Owner'}
+];
+const track=$('#tTrack'),dotsWrap=$('#tDots'),slider=$('#tSlider');
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const stars='<div class="stars" aria-label="5 out of 5 stars">'+'<i class="fa-solid fa-star"></i>'.repeat(5)+'</div>';
+track.innerHTML=T.map((t,i)=>`<div class="t-slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${T.length}"><article class="t-card">
+  <div class="t-shot"><img src="${B+t.p}.jpg" alt="Project by Nutmeg Aerial Media for ${t.n}" loading="lazy"></div><i class="fa-solid fa-quote-right t-mark" aria-hidden="true"></i>${stars}
+  <p class="t-quote">\u201C${t.q}\u201D</p>
+  <div class="t-person">${t.img?`<img class="t-photo" src="${t.img}" alt="${t.n}" loading="lazy" data-ini="${ini(t.n)}" />`:`<div class="t-photo t-initials" aria-hidden="true">${ini(t.n)}</div>`}<div><strong>${t.n}</strong><span>${t.r}</span></div></div>
+</article></div>`).join('');
+$$('.t-photo',track).forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='t-photo t-initials';d.textContent=im.dataset.ini;im.replaceWith(d)}));
+let ti=0,perView=2,timer=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pages=()=>T.length-perView+1;
+function buildDots(){dotsWrap.innerHTML='';for(let i=0;i<pages();i++){const b=document.createElement('button');b.className='t-dot';b.setAttribute('aria-label','Go to testimonial '+(i+1));b.addEventListener('click',()=>{go(i);restart()});dotsWrap.appendChild(b)}}
+function go(i){ti=(i+pages())%pages();track.style.transform=`translateX(-${ti*100/perView}%)`;$$('.t-dot',dotsWrap).forEach((d,k)=>d.classList.toggle('active',k===ti))}
+function layout(){const pv=innerWidth<=860?1:2;if(pv!==perView||!dotsWrap.children.length){perView=pv;buildDots()}go(Math.min(ti,pages()-1))}
+function restart(){clearInterval(timer);if(!reduce)timer=setInterval(()=>go(ti+1),5500)}
+$('#prevT').addEventListener('click',()=>{go(ti-1);restart()});
+$('#nextT').addEventListener('click',()=>{go(ti+1);restart()});
+slider.addEventListener('mouseenter',()=>clearInterval(timer));slider.addEventListener('mouseleave',restart);
+slider.addEventListener('focusin',()=>clearInterval(timer));slider.addEventListener('focusout',restart);
+let sx=null;track.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+track.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){go(ti+(dx<0?1:-1));restart()}sx=null});
+addEventListener('resize',layout);layout();restart();
+
+/* faq */
+const faqs=$$('.faq');
+faqs.forEach(f=>{const q=f.querySelector('.faq-q'),a=f.querySelector('.faq-a');
+  q.addEventListener('click',()=>{const open=f.classList.contains('active');
+    faqs.forEach(x=>{x.classList.remove('active');x.querySelector('.faq-a').style.maxHeight=null;x.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+    if(!open){f.classList.add('active');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true')}})});
+let faqAll=false;
+$('#faqMore').addEventListener('click',e=>{faqAll=!faqAll;$$('.faq.hidden,.faq.was-hidden').forEach(f=>{f.classList.toggle('hidden',!faqAll);f.classList.add('was-hidden')});
+  e.currentTarget.innerHTML=faqAll?'Show Fewer Questions <i class="fa-solid fa-chevron-up"></i>':'View More Questions <i class="fa-solid fa-chevron-down"></i>'});
+
+/* quote form: opens the visitor's email app with everything filled in */
+$('#quoteForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const body=['Name: '+v('fName'),'Email: '+v('fEmail'),'Phone: '+v('fPhone'),'Service: '+v('fService'),'Location: '+v('fLocation'),'Select date: '+v('fDate'),'','Project details:',v('fDetails')].join('\n');
+  location.href='mailto:gerry@nutmegaerialmedia.com?subject='+encodeURIComponent('Quote request: '+v('fService'))+'&body='+encodeURIComponent(body);
+  const s=$('#formStatus');s.style.display='block';this.reset();$('#fDate').type='text';setTimeout(()=>s.style.display='none',8000);
+});
+
+/* promo video popup — set PROMO_VIDEO to an .mp4 link or a YouTube / Vimeo link */
+const PROMO_VIDEO='https://vimeo.com/876937063';
+const vModal=document.createElement('div');vModal.className='modal';vModal.setAttribute('role','dialog');vModal.setAttribute('aria-modal','true');vModal.setAttribute('aria-label','Promotional video');
+vModal.innerHTML='<div class="vmodal-box"><button class="modal-close" aria-label="Close video"><i class="fa-solid fa-xmark"></i></button><div class="v-frame" id="vFrame"></div></div>';
+document.body.appendChild(vModal);
+function videoHTML(u){
+  if(!u)return '<div class="v-empty" style="background-image:url(https://i.ibb.co.com/FbS5Gxwh/Service-7-Promotional-Media.jpg)"><i class="fa-solid fa-circle-play" style="font-size:54px;color:var(--sky)"></i><strong style="font-size:18px">Promotional video coming soon</strong><span style="font-size:14px;opacity:.85">Add the video link to PROMO_VIDEO in the page script.</span></div>';
+  let m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if(m)return '<iframe src="https://www.youtube.com/embed/'+m[1]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Promotional video"></iframe>';
+  m=u.match(/vimeo\.com\/(\d+)/);
+  if(m)return '<iframe src="https://player.vimeo.com/video/'+m[1]+'?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Promotional video"></iframe>';
+  return '<video src="'+u+'" controls autoplay playsinline></video>';
+}
+function openVideo(){$('#vFrame').innerHTML=videoHTML(PROMO_VIDEO);vModal.classList.add('open')}
+function closeVideo(){vModal.classList.remove('open');$('#vFrame').innerHTML=''}
+$('#promoBtn').addEventListener('click',openVideo);$('#promoPlay').addEventListener('click',openVideo);
+vModal.querySelector('.modal-close').addEventListener('click',closeVideo);
+vModal.addEventListener('click',e=>{if(e.target===vModal)closeVideo()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
+
+/* dynamic footer: built from the page's own menu, services and contact details */
+(function(){
+  $('#fQuick').innerHTML=$$('.menu>li>.nav-link').map(a=>`<li><a href="${a.getAttribute('href')}">${a.textContent.trim()}</a></li>`).join('');
+  $('#fServ').innerHTML=$$('.svc h3').map((h,i)=>`<li><a href="#services" data-svc="${i}">${h.innerHTML}</a></li>`).join('')+`<li><a href="#services" data-svc="promo">Promotional Media</a></li>`;
+  $$('#fServ a').forEach(a=>a.addEventListener('click',e=>{const k=a.dataset.svc;if(k==='promo'){e.preventDefault();openVideo();return}
+    e.preventDefault();$$('.svc')[k].querySelector('.svc-btn').click()}));
+  $('#fSoc').innerHTML=$$('.top-socials a').map(a=>`<a href="${a.getAttribute('href')}" aria-label="${a.getAttribute('aria-label')}">${a.innerHTML}</a>`).join('');
+  const em=$('.top-right>a[href^="mailto:"]').getAttribute('href').replace('mailto:','');
+  $('#fContact').innerHTML=`<li><i class="fa-solid fa-envelope"></i><a href="mailto:${em}">${em}</a></li><li><i class="fa-solid fa-location-dot"></i>Connecticut &amp; New England</li><li><i class="fa-solid fa-certificate"></i>FAA Part 107 Certified</li>`;
+  const t=$('#toTop');addEventListener('scroll',()=>t.classList.toggle('show',scrollY>600),{passive:true});
+  t.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
